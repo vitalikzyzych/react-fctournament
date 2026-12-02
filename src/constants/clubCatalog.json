@@ -3004,7 +3004,7 @@
       "dark": true
     },
     "8089": {
-      "name": "CSU Craiova",
+      "name": "Universitatea Craiova",
       "country": null,
       "dark": false
     },
@@ -3724,6 +3724,16 @@
       "country": "se",
       "dark": true
     },
+    "131554": {
+      "name": "TBD Away",
+      "country": null,
+      "dark": false
+    },
+    "131556": {
+      "name": "TBD Home",
+      "country": null,
+      "dark": false
+    },
     "131746": {
       "name": "Al Diriyah",
       "country": "sa",
@@ -3997,13 +4007,13 @@
     "coventry": "388",
     "coventry city": "388",
     "cr vasco da gama": "3454",
+    "craiova": "8089",
     "cremonese": "4050",
     "croatia": "477",
     "cruz azul": "218",
     "cruzeiro": "2022",
     "crystal palace": "384",
     "cska sofia": "10834",
-    "csu craiova": "8089",
     "ctral crdoba se": "11989",
     "cuba": "2647",
     "curacao": "11678",
@@ -4435,7 +4445,7 @@
     "queens park rangers": "334",
     "queretaro": "222",
     "raal la louviere": "131235",
-    "racing": "87",
+    "racing": "15",
     "racing genk": "938",
     "racing santander": "87",
     "randers": "3132",
@@ -4589,6 +4599,8 @@
     "talleres cordoba": "19",
     "talleres de cordoba": "19",
     "tanzania": "5778",
+    "tbd away": "131554",
+    "tbd home": "131556",
     "telstar": "3735",
     "tenerife": "245",
     "thailand": "4396",

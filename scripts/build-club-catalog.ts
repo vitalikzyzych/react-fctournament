@@ -70,6 +70,9 @@ const ALIASES: Record<string, string> = {
   AEK: "AEK Athens",
   Turkey: "Türkiye",
   "Côte d'Ivoire": "Ivory Coast",
+  // Without "Club" the name is just "Racing", which ESPN also uses as the
+  // short name of Racing Santander. The Argentinian club takes it.
+  "Racing Club": "Racing Club",
 };
 
 interface IEspnTeam {

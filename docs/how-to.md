@@ -75,6 +75,14 @@ An import with an existing tournament id is refused. To replace it:
 3. Click the red delete icon and confirm.
 4. Import the new file.
 
+## Replace a club in a tournament in progress
+
+For example when a club is missing in the game's online mode. The rules do not let a club of an imported tournament change, so the tournament is replaced:
+
+1. Open the tournament and click "Експорт JSON".
+2. In the file, change the club's `id`, `name` and `country` in `clubs`, and its id in every match (`home`, `away`, and `club` of its cards). Results already entered stay with the new club.
+3. [Replace the tournament](#replace-a-tournament-that-is-already-imported) with the edited file.
+
 ## Fix a result in a completed tournament
 
 Completed tournaments are locked on purpose.
@@ -113,6 +121,8 @@ To fix it:
    - **ESPN does not cover the club's league**: add the league to `LEAGUES` in the same file (ESPN league slug and flag code, for example `["pol.1", "pl"]`). Run step 2 again.
    - **The club is in no current league list** (for example relegated, like Sivasspor): find its ESPN id with `curl -s "https://site.web.api.espn.com/apis/search/v2?query=<club>&limit=3"` (the team result has `t:<id>` in its `uid`) and add it to `EXTRA_TEAMS` with a league it played in and its flag code. Run step 2 again.
 4. `npm run deploy`. No re-import is needed; the crest appears once the new catalog is live.
+
+A club shows the crest of another club when two ESPN names shorten to the same one (the script lists them under "name clashes (first kept)"; for example "Racing Club" and Racing Santander both become "racing"). Add the club to `ALIASES` with its own ESPN display name on the right (`"Racing Club": "Racing Club"`), then run steps 2 and 4.
 
 ## A club has no flag
 
