@@ -2591,53 +2591,6 @@ code {
 }
 
 /* ---------------------------------------------------------------------------
-   Stakes of the next match */
-
-.stakes {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.6rem;
-  background: color-mix(in srgb, var(--surface-ground) 55%, transparent);
-  cursor: default;
-}
-
-.stakes__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) repeat(3, 4.5rem);
-  align-items: center;
-  gap: 0.3rem 0.5rem;
-  font-size: 0.85rem;
-}
-
-.stakes__head {
-  font-size: 0.7rem;
-  color: var(--text-color-secondary);
-  text-align: right;
-}
-
-.stakes__value {
-  text-align: right;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.stakes__value--win {
-  color: var(--green-400);
-}
-
-.stakes__value--loss {
-  color: var(--red-300);
-}
-
-@media screen and (max-width: 419px) {
-  .stakes__grid {
-    grid-template-columns: minmax(0, 1fr) repeat(3, 3.4rem);
-  }
-}
-
-/* ---------------------------------------------------------------------------
    Pre-match dialog */
 
 .preview__clubs {

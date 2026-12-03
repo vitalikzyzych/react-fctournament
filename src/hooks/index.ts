@@ -2,7 +2,6 @@ export * from "./useMatchCards";
 export * from "./usePlayoffChances";
 export * from "./useRatings";
 export * from "./useSaveResult";
-export * from "./useStakes";
 export * from "./useTieChances";
 export * from "./useTitleRace";
 export * from "./useWidth";

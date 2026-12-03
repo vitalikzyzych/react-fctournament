@@ -5,16 +5,19 @@ import { Button } from "primereact/button";
 import EarlierGames from "./EarlierGames";
 
 import {
+  clubStrengths,
   computeDiscipline,
   describeMatch,
   earlierTieGames,
   type IClub,
   type IMatch,
   isLeagueFormat,
+  isPlayed,
   type IStoredMatch,
   type ITournament,
   latestResult,
   playoffMatches,
+  predictMatch,
   tieKey,
   upcomingMatches,
 } from "@/domain";
@@ -22,17 +25,16 @@ import {
   useMatchCards,
   useRatings,
   useSaveResult,
-  useStakes,
   useTieChances,
 } from "@/hooks";
 import { useSettings, useTournamentData } from "@/providers";
 import {
   EmptyState,
   MatchCards,
+  MatchForecast,
   MatchPreviewDialog,
   MatchRow,
   SectionCard,
-  StakesLine,
   TieChance,
 } from "@/ui";
 import { formatScore } from "@/utils";
@@ -66,12 +68,17 @@ const QuickEntry = ({ tournament, matches }: IQuickEntryProps) => {
   const latest = latestResult(matches);
   const upcoming = upcomingMatches(matches);
   const league = isLeagueFormat(tournament.format);
-  // What the next match means, while it is a group match.
-  const next = upcoming[0];
-  const stakes = useStakes(tournament, matches, next);
   const { all } = useTournamentData();
   const ratings = useRatings();
   const { settings } = useSettings();
+  // The forecast of an open match needs results to judge the clubs by.
+  const strengths = useMemo(
+    () =>
+      settings.showChances && matches.some(isPlayed)
+        ? clubStrengths(matches)
+        : null,
+    [matches, settings.showChances]
+  );
   const [preview, setPreview] = useState<IMatch | null>(null);
 
   const entries: IEntry[] = latest
@@ -134,14 +141,11 @@ const QuickEntry = ({ tournament, matches }: IQuickEntryProps) => {
                   away={clubsById.get(first.away)}
                 />
               )}
-              {stakes && match.id === next?.id && (
-                <StakesLine
-                  stakes={stakes}
+              {strengths && match.result === null && (
+                <MatchForecast
+                  prediction={predictMatch(strengths, match.home, match.away)}
                   home={clubsById.get(match.home)}
                   away={clubsById.get(match.away)}
-                  goal={
-                    league ? "вийти в 1/8 фіналу напряму" : "вийти в плей-офф"
-                  }
                 />
               )}
               <MatchRow
