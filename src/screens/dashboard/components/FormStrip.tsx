@@ -17,11 +17,11 @@ const matchesWord = (n: number) =>
   `${n} ${plural(n, ["матч", "матчі", "матчів"])}`;
 
 /**
- * The last ten S against V matches as coloured squares (who won, oldest on
- * the left) and the streak running now.
+ * The last ten S against V matches as coloured squares (who won, newest on
+ * the left, like the form chips in the tables) and the streak running now.
  */
 const FormStrip = ({ clubs, matches }: IFormStripProps) => {
-  const duels = recentDuels(clubs, matches);
+  const duels = recentDuels(clubs, matches).reverse();
   const streaks = currentStreaks(clubs, matches);
   const clubsById = new Map(clubs.map((club) => [club.id, club]));
   if (!duels.length) {
