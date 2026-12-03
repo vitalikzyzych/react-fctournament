@@ -142,7 +142,7 @@ tournaments/{tournamentId}/matches/{matchId}
   - `domain/wrapup.ts`, `ui/WrapUp.tsx` ("Підсумки турніру", completed tournaments, statistics tab and dashboard) with a share image (`drawWrapUpImage`).
   - `ui/MatchPreviewDialog.tsx` ("Перед матчем" in quick entry): forecast (`predictMatch`), rating, place, record, form, earlier meetings.
   - `domain/records.ts`: `computeRecordBook`, `computeMedals` (gold champion, silver finalist, bronze both losing semi-finalists, completed tournaments), `computeCategories` (S against V by stage, by the country of the player's own clubs, by pot), `computeSameStage`. History tab "Рекорди", cards "S проти V за категоріями" and "Ігрові вечори", dashboard cards "На цьому ж етапі раніше" and "Останній ігровий вечір".
-  - The dashboard has two views, "Турнір" (entry, feed, title race, matches, tables) and "Інсайти" (everything else), remembered in `localStorage`.
+  - The dashboard has two views, "Турнір" (feed, title race, matches, tables) and "Інсайти" (everything else), remembered in `localStorage`. "Матчі зараз" and "Форма S і V" sit above the view switch and show in both views (asked by the user on 2026-12-03).
   - Not built: a predictions game (needs new stored data; not confirmed by the user).
 - **Playoff** (decided with the user on 2026-10-30, legs added the same day): every tie is filled in by hand from the tournament's clubs; nothing advances automatically.
   - **Quarter-finals and semi-finals have two legs** (in a league also KO and R16), created together as soon as both clubs are picked: game 1 at the first club, game 2 at the second. **The final is one game.** `PLAYOFF_ROUNDS[].legs` in `domain/playoff.ts` holds this.

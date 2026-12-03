@@ -201,7 +201,21 @@ const Dashboard = () => {
         }
       />
 
-      <div className="flex justify-content-end mb-3">
+      {/* Always in view, whichever tab is open below. */}
+      <div className="grid">
+        {tournament.status === "active" && (
+          <div className="col-12">
+            <QuickEntry tournament={tournament} matches={stored} />
+          </div>
+        )}
+        <div className="col-12">
+          <SectionCard title="Форма S і V">
+            <FormStrip clubs={tournament.clubs} matches={matches} />
+          </SectionCard>
+        </div>
+      </div>
+
+      <div className="flex justify-content-end mt-2 mb-3">
         <SelectButton
           value={view}
           options={VIEWS}
@@ -212,12 +226,6 @@ const Dashboard = () => {
 
       {view === "now" ? (
         <div className="grid">
-          {tournament.status === "active" && (
-            <div className="col-12">
-              <QuickEntry tournament={tournament} matches={stored} />
-            </div>
-          )}
-
           {wrapUp && (
             <div className="col-12">
               <SectionCard title="Підсумки турніру">
@@ -229,12 +237,6 @@ const Dashboard = () => {
               </SectionCard>
             </div>
           )}
-
-          <div className="col-12">
-            <SectionCard title="Форма S і V">
-              <FormStrip clubs={tournament.clubs} matches={matches} />
-            </SectionCard>
-          </div>
 
           <div className={titleRace ? "col-12 lg:col-6" : "col-12"}>
             <SectionCard title="Стрічка подій" className="h-full">
