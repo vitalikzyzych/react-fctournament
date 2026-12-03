@@ -18,6 +18,20 @@ export const sortMatches = (matches: IMatch[]): IMatch[] => {
   return [...group, ...playoff];
 };
 
+/**
+ * The order matches are played in: group matchdays, then each playoff round
+ * with every first leg before the second legs, extra games after them.
+ */
+export const sortPlayOrder = (matches: IMatch[]): IMatch[] => {
+  const playoff = playoffMatches(matches).sort(
+    (a, b) =>
+      PLAYOFF_ROUND_IDS.indexOf(a.round) - PLAYOFF_ROUND_IDS.indexOf(b.round) ||
+      a.game - b.game ||
+      a.tie - b.tie
+  );
+  return [...groupMatches(sortMatches(matches)), ...playoff];
+};
+
 /** Only the fields of the exchange format (drops updatedAtMs and the like). */
 const toFileMatch = (match: IMatch): IMatch =>
   match.stage === "group"

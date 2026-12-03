@@ -5,8 +5,9 @@ import leagueExample from "../../examples/tournament-league.example.json";
 import newExample from "../../examples/tournament-new.example.json";
 
 import { computePlayoffChances, computeStakes } from "./chances";
-import { toTournamentFile } from "./exportJson";
+import { sortPlayOrder, toTournamentFile } from "./exportJson";
 import { computeFeed } from "./feed";
+import { currentStreaks, recentDuels } from "./insights";
 import { groupMatches } from "./playoff";
 import { computeDrawStrength, computeRatings, RATING_START } from "./ratings";
 import {
@@ -24,6 +25,7 @@ import { clubStrengths, predictMatch } from "./tieChances";
 import { seededRandom } from "./timeline";
 import { computeTitleRace } from "./titleRace";
 import type {
+  IClub,
   IMatch,
   ITournament,
   ITournamentFile,
@@ -364,5 +366,56 @@ describe("wrap-up", () => {
     const ids = wrap.awards.map((award) => award.id);
     expect(ids).toEqual(expect.arrayContaining(["attack", "defence"]));
     expect(ids).toContain("discovery");
+  });
+});
+
+describe("play order in the playoff", () => {
+  const clubs: IClub[] = [
+    { id: "s1", name: "S1", owner: "S", group: "A" },
+    { id: "v1", name: "V1", owner: "V", group: "B" },
+    { id: "s2", name: "S2", owner: "S", group: "B" },
+    { id: "v2", name: "V2", owner: "V", group: "A" },
+  ];
+  const game = (
+    tie: number,
+    leg: number,
+    home: string,
+    away: string,
+    result: IMatch["result"]
+  ): IMatch => ({
+    id: `QF${tie}-${leg}`,
+    stage: "playoff",
+    round: "QF",
+    tie,
+    game: leg,
+    home,
+    away,
+    result,
+  });
+
+  it("puts every first leg before the second legs", () => {
+    // Played so far: both first legs (S, then V won) and QF1's second leg.
+    const matches = [
+      game(1, 1, "s1", "v1", { home: 2, away: 0 }),
+      game(1, 2, "v1", "s1", { home: 1, away: 1 }),
+      game(2, 1, "s2", "v2", { home: 0, away: 3 }),
+      game(2, 2, "v2", "s2", null),
+    ];
+    expect(sortPlayOrder(matches).map((m) => m.id)).toEqual([
+      "QF1-1",
+      "QF2-1",
+      "QF1-2",
+      "QF2-2",
+    ]);
+    expect(recentDuels(clubs, matches).map((d) => d.winner)).toEqual([
+      "S",
+      "V",
+      null,
+    ]);
+    // The draw came last, so V's win still counts as unbeaten, S's run ended.
+    expect(currentStreaks(clubs, matches)).toEqual({
+      S: { wins: 0, unbeaten: 1 },
+      V: { wins: 0, unbeaten: 2 },
+    });
   });
 });

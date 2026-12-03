@@ -1,5 +1,5 @@
 import { matchCards } from "./cards";
-import { sortMatches } from "./exportJson";
+import { sortMatches, sortPlayOrder } from "./exportJson";
 import { groupTable } from "./league";
 import { computePlayoff, groupMatches } from "./playoff";
 import { type IPlayedMatch, isPlayed } from "./standings";
@@ -25,9 +25,12 @@ type Owners = Map<string, PlayerId>;
 export const ownersOf = (clubs: IClub[]): Owners =>
   new Map(clubs.map((club) => [club.id, club.owner]));
 
-/** Played matches in play order: group matchdays, then the playoff. */
+/**
+ * Played matches in play order: group matchdays, then the playoff, where
+ * every first leg of a round comes before its second legs.
+ */
 export const playedInOrder = (matches: IMatch[]): IPlayedMatch[] =>
-  sortMatches(matches).filter(isPlayed);
+  sortPlayOrder(matches).filter(isPlayed);
 
 /** Matches between an S club and a V club (all group matches, most playoff). */
 const isDuel = (match: IMatch, owners: Owners) => {
